@@ -247,16 +247,11 @@ export default function ImageUploader({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        style={{
-          border: `2px dashed ${isDragging ? 'var(--color-primary)' : 'var(--color-border)'}`,
-          borderRadius: '12px',
-          padding: '2rem',
-          textAlign: 'center',
-          cursor: 'pointer',
-          backgroundColor: isDragging ? 'rgba(59, 130, 246, 0.05)' : 'white',
-          transition: 'all 0.2s ease',
-          marginBottom: '1.5rem',
-        }}
+        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 mb-6 ${
+          isDragging
+            ? 'border-primary bg-primary/5'
+            : 'border-border-light dark:border-border-dark bg-white dark:bg-surface-dark'
+        }`}
       >
         <input
           ref={fileInputRef}
@@ -269,32 +264,19 @@ export default function ImageUploader({
 
         <Upload
           size={40}
-          style={{
-            margin: '0 auto 1rem',
-            color: isDragging ? 'var(--color-primary)' : 'var(--color-muted)',
-          }}
+          className={`mx-auto mb-4 ${isDragging ? 'text-primary' : 'text-muted-light dark:text-muted-dark'}`}
         />
 
-        <p style={{ color: 'var(--color-text)', marginBottom: '0.5rem', fontWeight: 500 }}>
+        <p className="mb-2 font-medium text-gray-900 dark:text-gray-100">
           {isUploading ? 'Preparing uploads...' : 'Drop images here or click to browse'}
         </p>
-        <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>
+        <p className="text-sm text-muted-light dark:text-muted-dark">
           PNG, JPG, WebP, GIF up to 10MB after compression (max {maxImages} images)
         </p>
       </div>
 
       {error && (
-        <div
-          style={{
-            padding: '0.75rem 1rem',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fecaca',
-            borderRadius: '8px',
-            color: '#991b1b',
-            fontSize: '0.875rem',
-            marginBottom: '1rem',
-          }}
-        >
+        <div className="mb-4 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-800 dark:text-red-300">
           {error}
         </div>
       )}
@@ -304,44 +286,25 @@ export default function ImageUploader({
           {uploadItems.map((item) => (
             <div
               key={item.id}
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '48px 1fr',
-                gap: '0.75rem',
-                alignItems: 'center',
-                padding: '0.75rem',
-                border: '1px solid var(--color-border)',
-                borderRadius: '8px',
-                background: item.status === 'failed' ? '#fef2f2' : '#fff',
-              }}
+              className={`grid grid-cols-[48px_1fr] gap-3 items-center p-3 rounded-lg border border-border-light dark:border-border-dark ${
+                item.status === 'failed' ? 'bg-red-50 dark:bg-red-950/40' : 'bg-white dark:bg-surface-dark'
+              }`}
             >
-              <div
-                style={{
-                  position: 'relative',
-                  width: '48px',
-                  height: '48px',
-                  borderRadius: '6px',
-                  overflow: 'hidden',
-                  background: '#f1f5f9',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
+              <div className="relative w-12 h-12 rounded-md overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                 {item.previewUrl ? (
                   <Image src={item.previewUrl} alt="" fill style={{ objectFit: 'cover' }} sizes="48px" unoptimized />
                 ) : (
                   <ImageIcon size={20} />
                 )}
               </div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem' }}>
-                  <strong style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.name}</strong>
-                  <span style={{ fontSize: '0.8rem', color: item.status === 'failed' ? '#b91c1c' : 'var(--color-muted)' }}>
+              <div className="min-w-0">
+                <div className="flex justify-between gap-3">
+                  <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-gray-900 dark:text-gray-100">{item.name}</strong>
+                  <span className={`text-xs ${item.status === 'failed' ? 'text-red-600 dark:text-red-400' : 'text-muted-light dark:text-muted-dark'}`}>
                     {statusLabel(item.status)}
                   </span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem', color: item.status === 'failed' ? '#991b1b' : 'var(--color-muted)' }}>
+                <div className={`flex items-center gap-1.5 text-xs ${item.status === 'failed' ? 'text-red-800 dark:text-red-300' : 'text-muted-light dark:text-muted-dark'}`}>
                   {['queued', 'compressing', 'uploading', 'saving'].includes(item.status) && <Loader2 size={14} />}
                   {item.status === 'done' && <CheckCircle size={14} />}
                   {item.status === 'failed' && <AlertCircle size={14} />}
@@ -360,22 +323,14 @@ export default function ImageUploader({
         <div style={{ display: 'grid', gap: '0.75rem' }}>
           {onCoverImageChange && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-              <p style={{ margin: 0, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
+              <p className="m-0 text-sm text-muted-light dark:text-muted-dark">
                 Cover image: {coverImageId ? 'selected below' : 'Auto (first image)'}
               </p>
               {coverImageId && (
                 <button
                   type="button"
                   onClick={() => onCoverImageChange('')}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: 'var(--color-primary)',
-                    cursor: 'pointer',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    padding: 0,
-                  }}
+                  className="bg-transparent border-0 p-0 text-primary cursor-pointer text-sm font-semibold"
                 >
                   Use first image automatically
                 </button>
@@ -395,14 +350,9 @@ export default function ImageUploader({
               return (
                 <div
                   key={image.id}
-                  style={{
-                    position: 'relative',
-                    aspectRatio: '1',
-                    borderRadius: '8px',
-                    overflow: 'hidden',
-                    border: isCover ? '2px solid var(--color-primary)' : '1px solid var(--color-border)',
-                    backgroundColor: '#f9fafb',
-                  }}
+                  className={`relative aspect-square rounded-lg overflow-hidden bg-gray-50 dark:bg-slate-800 ${
+                    isCover ? 'border-2 border-primary' : 'border border-border-light dark:border-border-dark'
+                  }`}
                 >
                   <Image src={image.url} alt={image.filename} fill style={{ objectFit: 'cover' }} sizes="150px" />
 

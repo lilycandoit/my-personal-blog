@@ -304,17 +304,17 @@
 
 /* TipTap Editor Styles */
 .editor-wrapper {
-  @apply overflow-hidden rounded-xl border border-border-light bg-white;
+  @apply overflow-hidden rounded-xl border border-border-light bg-white dark:border-border-dark dark:bg-surface-dark;
 }
 
 .editor-toolbar {
-  @apply flex flex-wrap items-center gap-1 border-b border-border-light bg-white p-2;
+  @apply flex flex-wrap items-center gap-1 border-b border-border-light bg-white p-2 dark:border-border-dark dark:bg-surface-dark;
 }
 
 .editor-toolbar-button {
   @apply flex h-8 w-8 items-center justify-center rounded-md border-0 bg-transparent p-0;
   @apply text-gray-700 transition-colors duration-150 hover:bg-primary/10 hover:text-primary;
-  @apply disabled:cursor-not-allowed disabled:opacity-40;
+  @apply disabled:cursor-not-allowed disabled:opacity-40 dark:text-gray-300;
 }
 
 .editor-toolbar-button.is-active {
@@ -332,10 +332,11 @@
 .editor-style-select {
   @apply h-8 w-auto rounded-md border border-border-light bg-white px-2 py-0;
   @apply font-ui text-sm text-gray-700 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+  @apply dark:border-border-dark dark:bg-surface-dark dark:text-gray-300;
 }
 
 .tiptap {
-  @apply outline-none min-h-[300px] font-hand text-lg p-6;
+  @apply outline-none min-h-[300px] font-hand text-lg p-6 text-gray-800 dark:text-gray-100;
 }
 
 .tiptap:focus {

@@ -30,13 +30,13 @@ export default async function AdminDashboard() {
       </header>
 
       {/* Writing Prompt Card */}
-      <div className="admin-card mb-12 bg-gradient-to-br from-[#f8faff] to-[#eef4fc] border border-secondary flex items-center gap-6 p-8">
-        <div className="bg-white w-12 h-12 rounded-xl flex items-center justify-center text-primary shadow-[0_4px_12px_rgba(93,156,236,0.15)]">
+      <div className="admin-card mb-12 bg-gradient-to-br from-[#f8faff] to-[#eef4fc] dark:from-surface-dark dark:to-surface-dark border border-secondary dark:border-border-dark flex items-center gap-6 p-8">
+        <div className="bg-white dark:bg-background-dark w-12 h-12 rounded-xl flex items-center justify-center text-primary shadow-[0_4px_12px_rgba(93,156,236,0.15)]">
           <PenLine size={24} />
         </div>
         <div className="flex-1">
           <h3 className="m-0 text-[0.9rem] text-primary uppercase tracking-wider">Daily Writing Prompt</h3>
-          <p className="mt-1 mb-0 text-xl font-medium text-text-light dark:text-text-dark">&ldquo;{randomPrompt}&rdquo;</p>
+          <p className="mt-1 mb-0 text-xl font-medium text-gray-900 dark:text-gray-50">&ldquo;{randomPrompt}&rdquo;</p>
         </div>
         <Link href="/admin/posts/new" className="primary flex items-center gap-2 py-3 px-6">
           <Plus size={18} /> Start Writing

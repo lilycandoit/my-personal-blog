@@ -501,7 +501,7 @@ export default function Editor({ value, onChange }: EditorProps) {
     }
   }, [value, editor]);
 
-  if (!isMounted) return <div style={{ minHeight: '300px', background: '#f8f9fa' }} />;
+  if (!isMounted) return <div className="min-h-[300px] rounded-xl bg-gray-50 dark:bg-surface-dark" />;
 
   return (
     <div className="editor-wrapper">
@@ -512,13 +512,11 @@ export default function Editor({ value, onChange }: EditorProps) {
       />
       {(isUploadingImage || uploadError) && (
         <div
-          style={{
-            padding: '0.75rem 1rem',
-            background: uploadError ? '#fef2f2' : '#eff6ff',
-            borderBottom: '1px solid #e1e8f0',
-            color: uploadError ? '#991b1b' : '#5d9cec',
-            fontSize: '0.9rem',
-          }}
+          className={`px-4 py-3 text-sm border-b border-border-light dark:border-border-dark ${
+            uploadError
+              ? 'bg-red-50 dark:bg-red-950/40 text-red-800 dark:text-red-300'
+              : 'bg-blue-50 dark:bg-blue-950/40 text-primary'
+          }`}
         >
           {uploadError || uploadMessage || 'Uploading image...'}
         </div>
