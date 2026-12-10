@@ -514,6 +514,34 @@
   @apply m-0;
 }
 
+/* Contact form fields: higher specificity than the global input rules */
+.contact-form .contact-field {
+  @apply bg-background-light border-slate-300 shadow-none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.contact-form .contact-field:hover {
+  @apply border-slate-400;
+}
+
+.contact-form .contact-field:focus {
+  @apply border-primary/70 ring-0;
+  box-shadow: 0 0 0 3px rgb(93 156 236 / 0.12);
+}
+
+.dark .contact-form .contact-field {
+  @apply bg-background-dark border-slate-600 text-ink-soft;
+}
+
+.dark .contact-form .contact-field:hover {
+  @apply border-slate-500;
+}
+
+.dark .contact-form .contact-field:focus {
+  @apply border-primary/70;
+  box-shadow: 0 0 0 3px rgb(93 156 236 / 0.15);
+}
+
 /* Admin post preview */
 .post-preview-modal {
   @apply fixed inset-0 z-[9999];

@@ -1,19 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Send } from 'lucide-react';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const labelClass = 'block mb-1 text-[1.05rem] text-gray-800 dark:text-ink-soft';
-// Fields sit on a surface card, so in dark mode they use the darker page background
-// and a lighter border to stand out from the card.
-const fieldClass =
-  'bg-gray-50 border-gray-300 dark:bg-background-dark dark:border-gray-600 hover:border-primary/60 dark:hover:border-primary/60';
+const labelClass = 'block mb-1.5 text-[1.05rem] text-gray-800 dark:text-ink-soft';
+// Field look (border, hover, focus) lives in globals.css under .contact-form .contact-field
+const fieldClass = 'contact-field';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // Start the cursor in Name on desktop. Skipped on touch devices so the
+  // keyboard doesn't pop up and cover the page on load.
+  useEffect(() => {
+    if (status === 'idle' && window.matchMedia('(pointer: fine)').matches) {
+      nameRef.current?.focus({ preventScroll: true });
+    }
+  }, [status]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,11 +71,11 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-left">
+    <form onSubmit={handleSubmit} className="contact-form flex flex-col gap-5 text-left">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="contact-name" className={labelClass}>Name</label>
-          <input id="contact-name" name="name" type="text" required maxLength={100} autoComplete="name" className={fieldClass} />
+          <input ref={nameRef} id="contact-name" name="name" type="text" required maxLength={100} autoComplete="name" className={fieldClass} />
         </div>
         <div>
           <label htmlFor="contact-email" className={labelClass}>Email</label>
@@ -95,9 +102,9 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-2.5 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-1.5 font-hand font-normal text-lg shadow-sm hover:shadow disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          <Send size={16} />
+          <Send size={15} />
           {status === 'sending' ? 'Sending…' : 'Send message'}
         </button>
       </div>
