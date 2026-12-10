@@ -3,7 +3,7 @@ import { useSession } from 'next-auth/react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { LogOut, LayoutGrid, Plus, ExternalLink, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { LogOut, LayoutGrid, Plus, ExternalLink, PanelLeftClose, PanelLeftOpen, Inbox } from 'lucide-react';
 import { signOut } from 'next-auth/react';
 
 
@@ -73,6 +73,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 </Link>
                 <Link href="/admin/projects/new" className={`admin-nav-link ${pathname === '/admin/projects/new' ? 'active' : ''}`}>
                     <Plus size={18} /> <span className="admin-nav-text">New Project</span>
+                </Link>
+                <Link href="/admin/messages" className={`admin-nav-link ${pathname === '/admin/messages' ? 'active' : ''}`}>
+                    <Inbox size={18} /> <span className="admin-nav-text">Inbox</span>
                 </Link>
 
                 <div className="h-px bg-border-light dark:bg-border-dark my-6" />

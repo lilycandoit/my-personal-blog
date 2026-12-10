@@ -80,3 +80,17 @@ model Image {
   projectId String?
   project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
 }
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  read      Boolean  @default(false)
+  ipHash    String?  // Salted hash of sender IP, used only for rate limiting
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([read])
+  @@index([ipHash, createdAt])
+}

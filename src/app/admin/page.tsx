@@ -2,14 +2,15 @@ import { prisma } from '@/lib/prisma';
 import { formatDate } from '@/lib/utils';
 import { getPosts } from '@/lib/posts';
 import Link from 'next/link';
-import { PenLine, FileText, LayoutGrid, Plus, Edit } from 'lucide-react';
+import { PenLine, FileText, LayoutGrid, Plus, Edit, Inbox } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
-  const [postCount, projectCount, recentPosts] = await Promise.all([
+  const [postCount, projectCount, unreadCount, recentPosts] = await Promise.all([
     prisma.post.count(),
     prisma.project.count(),
+    prisma.message.count({ where: { read: false } }),
     getPosts({ limit: 5 })
   ]);
 
@@ -63,6 +64,17 @@ export default async function AdminDashboard() {
             <div>
               <h3 className="m-0 text-[0.85rem] text-muted-light dark:text-muted-dark">Active Projects</h3>
               <p className="m-0 text-2xl font-bold">{projectCount}</p>
+            </div>
+          </div>
+        </Link>
+        <Link href="/admin/messages" className="no-underline border-none">
+          <div className="admin-card flex items-center gap-4 cursor-pointer transition-all duration-200">
+            <div className="p-3 bg-primary/10 rounded-[10px] text-primary">
+              <Inbox size={20} />
+            </div>
+            <div>
+              <h3 className="m-0 text-[0.85rem] text-muted-light dark:text-muted-dark">Unread Messages</h3>
+              <p className="m-0 text-2xl font-bold">{unreadCount}</p>
             </div>
           </div>
         </Link>
