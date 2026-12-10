@@ -513,31 +513,31 @@
 }
 
 .post-preview-panel {
-  @apply absolute left-1/2 top-1/2 flex max-h-[92vh] w-[min(960px,92vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl;
+  @apply absolute left-1/2 top-1/2 flex max-h-[92vh] w-[min(960px,92vw)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-surface-dark;
 }
 
 .post-preview-toolbar {
-  @apply flex items-center justify-between gap-4 border-b border-border-light bg-white px-6 py-4;
+  @apply flex items-center justify-between gap-4 border-b border-border-light bg-white px-6 py-4 dark:border-border-dark dark:bg-surface-dark;
 }
 
 .post-preview-eyebrow {
-  @apply m-0 font-ui text-xs font-semibold uppercase tracking-wider text-muted-light;
+  @apply m-0 font-ui text-xs font-semibold uppercase tracking-wider text-muted-light dark:text-muted-dark;
 }
 
 .post-preview-toolbar-title {
-  @apply m-0 font-ui text-lg font-semibold text-gray-900;
+  @apply m-0 font-ui text-lg font-semibold text-gray-900 dark:text-gray-50;
 }
 
 .post-preview-close {
-  @apply flex h-9 w-9 items-center justify-center rounded-lg border-0 bg-gray-100 p-0 text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary;
+  @apply flex h-9 w-9 items-center justify-center rounded-lg border-0 bg-gray-100 p-0 text-gray-700 transition-colors hover:bg-primary/10 hover:text-primary dark:bg-white/10 dark:text-gray-200;
 }
 
 .post-preview-scroll {
-  @apply overflow-y-auto bg-background-light px-4 py-8;
+  @apply overflow-y-auto bg-background-light px-4 py-8 dark:bg-background-dark;
 }
 
 .post-preview-article {
-  @apply mx-auto max-w-[900px] rounded-2xl bg-white px-8 py-10 shadow-sm;
+  @apply mx-auto max-w-[900px] rounded-2xl bg-white px-8 py-10 shadow-sm dark:bg-surface-dark;
 }
 
 /* Project Gallery */

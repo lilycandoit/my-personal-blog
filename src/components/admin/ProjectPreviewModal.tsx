@@ -101,7 +101,7 @@ export default function ProjectPreviewModal({
                 {displayName}
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <span className="text-base text-muted-light">
+                <span className="text-base text-muted-light dark:text-muted-dark">
                   {formatBuiltDate(builtDate)}
                 </span>
                 <span
@@ -131,17 +131,17 @@ export default function ProjectPreviewModal({
             <div className="grid gap-8 min-[760px]:grid-cols-[240px_minmax(0,1fr)]">
               <aside className="space-y-5">
                 {displaySummary && (
-                  <section className="rounded-xl border border-border-light bg-white p-5">
+                  <section className="rounded-xl border border-border-light bg-white p-5 dark:border-border-dark dark:bg-background-dark">
                     <h2 className="m-0 mb-3 text-xl">About</h2>
-                    <p className="m-0 text-base leading-relaxed text-gray-700">
+                    <p className="m-0 text-base leading-relaxed text-gray-700 dark:text-gray-200">
                       {displaySummary}
                     </p>
                   </section>
                 )}
 
-                <section className="rounded-xl border border-border-light bg-white p-5">
+                <section className="rounded-xl border border-border-light bg-white p-5 dark:border-border-dark dark:bg-background-dark">
                   <h2 className="m-0 mb-3 text-xl">Stack</h2>
-                  <p className="m-0 text-base leading-relaxed text-gray-700">
+                  <p className="m-0 text-base leading-relaxed text-gray-700 dark:text-gray-200">
                     {displayStack}
                   </p>
                 </section>
@@ -163,7 +163,7 @@ export default function ProjectPreviewModal({
                         href={demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-lg border border-primary bg-white px-4 py-3 text-center font-ui text-sm font-semibold text-primary hover:bg-primary/10"
+                        className="rounded-lg border border-primary bg-white dark:bg-transparent px-4 py-3 text-center font-ui text-sm font-semibold text-primary hover:bg-primary/10"
                       >
                         Live
                       </a>
@@ -175,11 +175,11 @@ export default function ProjectPreviewModal({
               <main className="min-w-0">
                 {description.trim() ? (
                   <div
-                    className="content prose prose-lg max-w-none text-xl font-hand leading-relaxed text-gray-700"
+                    className="content prose prose-lg max-w-none text-xl font-hand leading-relaxed text-gray-700 dark:text-gray-100"
                     dangerouslySetInnerHTML={{ __html: description }}
                   />
                 ) : (
-                  <p className="text-muted-light">No project story yet.</p>
+                  <p className="text-muted-light dark:text-muted-dark">No project story yet.</p>
                 )}
               </main>
             </div>
