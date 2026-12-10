@@ -175,7 +175,7 @@ export default function ProjectPreviewModal({
               <main className="min-w-0">
                 {description.trim() ? (
                   <div
-                    className="content prose prose-lg max-w-none text-xl font-hand leading-relaxed text-gray-700 dark:text-gray-100"
+                    className="content prose prose-lg max-w-none text-xl font-hand leading-relaxed text-gray-700 dark:text-ink-soft"
                     dangerouslySetInnerHTML={{ __html: description }}
                   />
                 ) : (

@@ -108,7 +108,7 @@ export default async function Home() {
                           )}
                         </span>
                       </div>
-                      <h3 className="m-0 mb-4 text-[1.75rem] text-gray-800 dark:text-gray-100 font-hand font-bold leading-tight">
+                      <h3 className="m-0 mb-4 text-[1.75rem] text-gray-800 dark:text-ink-soft font-hand font-bold leading-tight">
                         {latestBig.title}
                       </h3>
                       <div className="text-[1.05rem] leading-relaxed text-gray-600 dark:text-gray-400 font-hand">
@@ -160,7 +160,7 @@ export default async function Home() {
                             )}
                           </span>
                         </div>
-                        <h4 className="m-0 mb-1 line-clamp-2 font-hand text-base font-semibold leading-tight text-gray-800 dark:text-gray-100 md:mb-2 md:text-xl">
+                        <h4 className="m-0 mb-1 line-clamp-2 font-hand text-base font-semibold leading-tight text-gray-800 dark:text-ink-soft md:mb-2 md:text-xl">
                           {post.title}
                         </h4>
                         <p className="m-0 line-clamp-1 font-hand text-sm leading-normal text-gray-600 dark:text-gray-400 md:text-[0.95rem]">
@@ -208,7 +208,7 @@ export default async function Home() {
                             {post.category}
                           </span>
                         </div>
-                        <h4 className="m-0 mb-2 text-xl text-gray-800 dark:text-gray-100 font-hand font-semibold leading-tight">
+                        <h4 className="m-0 mb-2 text-xl text-gray-800 dark:text-ink-soft font-hand font-semibold leading-tight">
                           {post.title}
                         </h4>
                         <p className="m-0 mb-3 text-sm text-gray-600 dark:text-gray-400 leading-normal font-hand">

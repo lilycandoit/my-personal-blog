@@ -267,7 +267,7 @@ export default function ImageUploader({
           className={`mx-auto mb-4 ${isDragging ? 'text-primary' : 'text-muted-light dark:text-muted-dark'}`}
         />
 
-        <p className="mb-2 font-medium text-gray-900 dark:text-gray-100">
+        <p className="mb-2 font-medium text-gray-900 dark:text-ink-soft">
           {isUploading ? 'Preparing uploads...' : 'Drop images here or click to browse'}
         </p>
         <p className="text-sm text-muted-light dark:text-muted-dark">
@@ -299,7 +299,7 @@ export default function ImageUploader({
               </div>
               <div className="min-w-0">
                 <div className="flex justify-between gap-3">
-                  <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-gray-900 dark:text-gray-100">{item.name}</strong>
+                  <strong className="overflow-hidden text-ellipsis whitespace-nowrap text-gray-900 dark:text-ink-soft">{item.name}</strong>
                   <span className={`text-xs ${item.status === 'failed' ? 'text-red-600 dark:text-red-400' : 'text-muted-light dark:text-muted-dark'}`}>
                     {statusLabel(item.status)}
                   </span>

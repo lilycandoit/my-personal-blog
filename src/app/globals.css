@@ -5,9 +5,20 @@
 @tailwind utilities;
 
 @layer base {
+  /* Patrick Hand has a small x-height, so 16px reads small. Bump the root size
+     (17px by default; % keeps the visitor's browser font setting respected).
+     Admin uses Inter and stays at the normal 16px. */
+  html {
+    font-size: 106.25%;
+  }
+
+  html:has(.admin-container) {
+    font-size: 100%;
+  }
+
   body {
     @apply bg-background-light dark:bg-background-dark;
-    @apply text-gray-800 dark:text-gray-100;
+    @apply text-gray-800 dark:text-ink-soft;
     @apply font-hand;
     @apply text-lg leading-relaxed;
   }
@@ -23,23 +34,23 @@
   }
 
   h1, h2, h3 {
-    @apply font-bold text-gray-900 dark:text-gray-50 leading-tight;
+    @apply font-bold text-gray-900 dark:text-ink-strong leading-tight;
   }
 
   h1 {
-    @apply text-4xl tracking-tight;
+    @apply text-[2rem] tracking-tight;
   }
 
   h2 {
-    @apply text-3xl mt-8;
+    @apply text-[1.625rem] mt-8;
   }
 
   h3 {
-    @apply text-2xl;
+    @apply text-[1.375rem];
   }
 
   a {
-    @apply text-gray-800 dark:text-gray-100;
+    @apply text-gray-800 dark:text-ink-soft;
     @apply no-underline border-b border-secondary-light dark:border-secondary-dark;
     @apply transition-all duration-200;
   }
@@ -53,7 +64,7 @@
   }
 
   strong {
-    @apply font-black text-gray-900 dark:text-gray-50;
+    @apply font-black text-gray-900 dark:text-ink-strong;
   }
 }
 
@@ -72,7 +83,7 @@
   select,
   textarea {
     @apply w-full px-4 py-2 border border-border-light dark:border-border-dark rounded-xl;
-    @apply bg-white dark:bg-surface-dark text-gray-800 dark:text-gray-100;
+    @apply bg-white dark:bg-surface-dark text-gray-800 dark:text-ink-soft;
     @apply font-ui text-base transition-all;
     @apply focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10;
   }
@@ -172,7 +183,7 @@
   }
 
   .admin-main label {
-    @apply text-gray-900 dark:text-gray-100;
+    @apply text-gray-900 dark:text-ink-soft;
   }
 
   .admin-main input[type="text"],
@@ -182,7 +193,7 @@
   .admin-main input[type="month"],
   .admin-main select,
   .admin-main textarea {
-    @apply bg-white text-gray-900 placeholder:text-slate-400 dark:bg-surface-dark dark:text-gray-100 dark:placeholder:text-slate-500;
+    @apply bg-white text-gray-900 placeholder:text-slate-400 dark:bg-surface-dark dark:text-ink-soft dark:placeholder:text-slate-500;
   }
 
   .admin-help-text {
@@ -336,7 +347,7 @@
 }
 
 .tiptap {
-  @apply outline-none min-h-[300px] font-hand text-lg p-6 text-gray-800 dark:text-gray-100;
+  @apply outline-none min-h-[300px] font-hand text-lg p-6 text-gray-800 dark:text-ink-soft;
 }
 
 .tiptap:focus {
@@ -387,22 +398,22 @@
 
 .dark .content,
 .dark .prose {
-  --tw-prose-body: #d1d5db;
-  --tw-prose-headings: #e5e7eb;
+  --tw-prose-body: #cdd5e1;
+  --tw-prose-headings: #e4e9f1;
   --tw-prose-lead: #cbd5e1;
   --tw-prose-links: #7db0f7;
-  --tw-prose-bold: #e5e7eb;
+  --tw-prose-bold: #e4e9f1;
   --tw-prose-counters: #cbd5e1;
   --tw-prose-bullets: #8da1b9;
-  --tw-prose-hr: #1f2937;
-  --tw-prose-quotes: #d1d5db;
+  --tw-prose-hr: #334155;
+  --tw-prose-quotes: #cdd5e1;
   --tw-prose-quote-borders: #2a4a6a;
   --tw-prose-captions: #cbd5e1;
   --tw-prose-code: #e2e8f0;
   --tw-prose-pre-code: #e2e8f0;
-  --tw-prose-pre-bg: #020617;
+  --tw-prose-pre-bg: #0f172a;
   --tw-prose-th-borders: #334155;
-  --tw-prose-td-borders: #1f2937;
+  --tw-prose-td-borders: #334155;
 }
 
 .tiptap code,
@@ -525,7 +536,7 @@
 }
 
 .post-preview-toolbar-title {
-  @apply m-0 font-ui text-lg font-semibold text-gray-900 dark:text-gray-50;
+  @apply m-0 font-ui text-lg font-semibold text-gray-900 dark:text-ink-strong;
 }
 
 .post-preview-close {

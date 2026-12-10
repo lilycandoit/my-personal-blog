@@ -65,7 +65,7 @@ export default async function ProjectsPage() {
 
                   {/* Project Content */}
                   <div className="p-6 flex-1 flex flex-col gap-4">
-                    <h2 className="mb-0 mt-0 text-2xl text-gray-800 dark:text-gray-100 leading-snug">
+                    <h2 className="mb-0 mt-0 text-2xl text-gray-800 dark:text-ink-soft leading-snug">
                       {project.name}
                     </h2>
 

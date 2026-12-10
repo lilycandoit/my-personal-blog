@@ -62,7 +62,7 @@ export default function MessagesList({ initialMessages }: { initialMessages: Inb
         >
           <header className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
             <div>
-              <span className="font-semibold text-gray-900 dark:text-gray-50">{m.name}</span>{' '}
+              <span className="font-semibold text-gray-900 dark:text-ink-strong">{m.name}</span>{' '}
               <span className="text-muted-light dark:text-muted-dark text-[0.9rem]">&lt;{m.email}&gt;</span>
               {!m.read && (
                 <span className="ml-2 text-xs py-0.5 px-2 rounded-full bg-primary/10 text-primary">New</span>
@@ -73,7 +73,7 @@ export default function MessagesList({ initialMessages }: { initialMessages: Inb
             </time>
           </header>
 
-          <p className="m-0 whitespace-pre-wrap break-words text-gray-800 dark:text-gray-100">{m.message}</p>
+          <p className="m-0 whitespace-pre-wrap break-words text-gray-800 dark:text-ink-soft">{m.message}</p>
 
           <div className="flex flex-wrap gap-2 mt-4">
             <a

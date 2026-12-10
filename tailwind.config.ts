@@ -26,19 +26,24 @@ const config: Config = {
         },
         muted: {
           light: '#8da1b9',
-          dark: '#6b7a8f',
+          dark: '#94a3b8',
         },
         background: {
           light: '#f8faff',
-          dark: '#0f1419',
+          dark: '#172033',
         },
         surface: {
           light: '#ffffff',
-          dark: '#2d3238',
+          dark: '#212c40',
         },
         border: {
           light: '#e1e8f0',
-          dark: '#1f2937',
+          dark: '#334155',
+        },
+        // Soft off-white text for dark mode (avoids harsh pure white on navy)
+        ink: {
+          strong: '#e4e9f1', // headings, bold
+          soft: '#cdd5e1',   // body text
         },
       },
       fontFamily: {

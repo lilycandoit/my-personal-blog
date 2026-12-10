@@ -8,7 +8,7 @@ export default function ContactPage() {
   return (
     <div className="max-w-3xl mx-auto px-8 py-8">
       <h1 className="mb-8 text-primary font-hand">Contact</h1>
-      <p className="text-lg md:text-[1.3rem] mb-2 text-gray-800 dark:text-gray-100 font-hand">
+      <p className="text-lg md:text-[1.3rem] mb-2 text-gray-800 dark:text-ink-soft font-hand">
         I&apos;m always open to a friendly chat or a thoughtful question.
       </p>
       <p className="mb-8 md:mb-10 text-muted-light dark:text-muted-dark font-hand">

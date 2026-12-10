@@ -66,7 +66,7 @@ export default function Search() {
         <input
           type="text"
           placeholder="Search posts/projects"
-          className="bg-transparent border-none text-sm font-hand outline-none w-[160px] text-gray-800 dark:text-gray-100 placeholder:text-muted-light dark:placeholder:text-muted-dark"
+          className="bg-transparent border-none text-sm font-hand outline-none w-[160px] text-gray-800 dark:text-ink-soft placeholder:text-muted-light dark:placeholder:text-muted-dark"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setIsOpen(true)}
@@ -101,7 +101,7 @@ export default function Search() {
                   {item.type === 'post' ? <FileText size={16} /> : <FolderCode size={16} />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-gray-800 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis font-hand">
+                  <div className="text-sm font-semibold text-gray-800 dark:text-ink-soft whitespace-nowrap overflow-hidden text-ellipsis font-hand">
                     {item.title}
                   </div>
                   <div className="text-xs text-muted-light dark:text-muted-dark whitespace-nowrap overflow-hidden text-ellipsis font-hand">

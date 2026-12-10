@@ -110,7 +110,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             placeholder="Search posts and projects..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="flex-1 bg-transparent border-0 text-lg font-hand outline-none text-gray-800 dark:text-gray-100 placeholder:text-muted-light dark:placeholder:text-muted-dark"
+            className="flex-1 bg-transparent border-0 text-lg font-hand outline-none text-gray-800 dark:text-ink-soft placeholder:text-muted-light dark:placeholder:text-muted-dark"
             aria-label="Search input"
           />
           {query && (
@@ -127,7 +127,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             aria-label="Close search"
             className="bg-transparent border-0 p-2 cursor-pointer flex items-center rounded-md hover:bg-gray-100 dark:hover:bg-gray-700"
           >
-            <X size={20} className="text-gray-800 dark:text-gray-100" />
+            <X size={20} className="text-gray-800 dark:text-ink-soft" />
           </button>
         </div>
 
@@ -149,7 +149,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   {item.type === 'post' ? <FileText size={20} /> : <FolderCode size={20} />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-base font-semibold text-gray-800 dark:text-gray-100 whitespace-nowrap overflow-hidden text-ellipsis mb-1 font-hand">
+                  <div className="text-base font-semibold text-gray-800 dark:text-ink-soft whitespace-nowrap overflow-hidden text-ellipsis mb-1 font-hand">
                     {item.title}
                   </div>
                   <div className="text-sm text-muted-light dark:text-muted-dark whitespace-nowrap overflow-hidden text-ellipsis font-hand">

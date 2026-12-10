@@ -43,7 +43,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-6 text-xl">
             {navItems.map((item) => {
               const isActive =
                 item.path === '/'
@@ -68,11 +68,11 @@ export default function Navbar() {
               className="bg-transparent border-0 p-2 cursor-pointer flex items-center justify-center rounded-lg transition-colors hover:bg-primary/10"
             >
               {theme === 'light' ? (
-                <Moon size={20} className="text-gray-800 dark:text-gray-100" />
+                <Moon size={20} className="text-gray-800 dark:text-ink-soft" />
               ) : theme === 'dark' ? (
-                <Monitor size={20} className="text-gray-800 dark:text-gray-100" />
+                <Monitor size={20} className="text-gray-800 dark:text-ink-soft" />
               ) : (
-                <Sun size={20} className="text-gray-800 dark:text-gray-100" />
+                <Sun size={20} className="text-gray-800 dark:text-ink-soft" />
               )}
             </button>
 
@@ -86,7 +86,7 @@ export default function Navbar() {
               aria-label="Open search"
               className="bg-transparent border-0 p-2 cursor-pointer flex items-center justify-center rounded-lg transition-colors hover:bg-primary/10"
             >
-              <SearchIcon size={22} className="text-gray-800 dark:text-gray-100" />
+              <SearchIcon size={22} className="text-gray-800 dark:text-ink-soft" />
             </button>
             <button
               onClick={() => setIsDrawerOpen(true)}
@@ -94,7 +94,7 @@ export default function Navbar() {
               aria-expanded={isDrawerOpen}
               className="bg-transparent border-0 p-2 cursor-pointer flex items-center justify-center rounded-lg transition-colors hover:bg-primary/10"
             >
-              <Menu size={24} className="text-gray-800 dark:text-gray-100" />
+              <Menu size={24} className="text-gray-800 dark:text-ink-soft" />
             </button>
           </div>
         </div>

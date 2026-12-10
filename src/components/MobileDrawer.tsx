@@ -100,7 +100,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border-light dark:border-border-dark">
-          <h2 className="m-0 text-base font-bold font-hand text-gray-800 dark:text-gray-100">
+          <h2 className="m-0 text-base font-bold font-hand text-gray-800 dark:text-ink-soft">
             Menu
           </h2>
           <button
@@ -108,7 +108,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             aria-label="Close menu"
             className="bg-transparent border-0 p-1 cursor-pointer flex items-center justify-center rounded-lg transition-colors hover:bg-gray-100 dark:hover:bg-gray-700"
           >
-            <X size={20} className="text-gray-800 dark:text-gray-100" />
+            <X size={20} className="text-gray-800 dark:text-ink-soft" />
           </button>
         </div>
 
@@ -130,7 +130,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                     'flex items-center gap-3 px-4 py-2.5 text-base font-hand font-medium border-0 transition-all',
                     isActive
                       ? 'text-primary bg-primary/10'
-                      : 'text-gray-800 dark:text-gray-100 hover:bg-background-light dark:hover:bg-gray-700 hover:text-primary'
+                      : 'text-gray-800 dark:text-ink-soft hover:bg-background-light dark:hover:bg-gray-700 hover:text-primary'
                   )}
                 >
                   <Icon size={20} />
@@ -161,7 +161,7 @@ export default function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                       'flex-1 flex flex-col items-center gap-2 p-2 rounded-lg cursor-pointer font-hand text-xs transition-all border',
                       isActive
                         ? 'bg-primary/10 border-primary text-primary'
-                        : 'bg-transparent border-border-light dark:border-border-dark text-gray-800 dark:text-gray-100 hover:border-primary hover:bg-primary/5'
+                        : 'bg-transparent border-border-light dark:border-border-dark text-gray-800 dark:text-ink-soft hover:border-primary hover:bg-primary/5'
                     )}
                   >
                     <Icon size={18} />

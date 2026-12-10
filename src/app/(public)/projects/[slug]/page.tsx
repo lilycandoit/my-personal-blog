@@ -139,7 +139,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-primary bg-white px-4 py-3 text-center font-ui text-sm font-semibold text-primary hover:bg-primary/10 dark:bg-surface-dark dark:text-gray-100 dark:hover:bg-primary/20"
+                    className="rounded-lg border border-primary bg-white px-4 py-3 text-center font-ui text-sm font-semibold text-primary hover:bg-primary/10 dark:bg-surface-dark dark:text-ink-soft dark:hover:bg-primary/20"
                   >
                     Live
                   </a>

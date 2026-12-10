@@ -37,7 +37,7 @@ export default async function AdminDashboard() {
         </div>
         <div className="flex-1">
           <h3 className="m-0 text-[0.9rem] text-primary uppercase tracking-wider">Daily Writing Prompt</h3>
-          <p className="mt-1 mb-0 text-xl font-medium text-gray-900 dark:text-gray-50">&ldquo;{randomPrompt}&rdquo;</p>
+          <p className="mt-1 mb-0 text-xl font-medium text-gray-900 dark:text-ink-strong">&ldquo;{randomPrompt}&rdquo;</p>
         </div>
         <Link href="/admin/posts/new" className="primary flex items-center gap-2 py-3 px-6">
           <Plus size={18} /> Start Writing

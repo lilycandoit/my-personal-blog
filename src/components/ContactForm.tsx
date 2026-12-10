@@ -5,7 +5,7 @@ import { Send } from 'lucide-react';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const labelClass = 'block mb-1 text-[1.05rem] text-gray-800 dark:text-gray-100';
+const labelClass = 'block mb-1 text-[1.05rem] text-gray-800 dark:text-ink-soft';
 // Fields sit on a surface card, so in dark mode they use the darker page background
 // and a lighter border to stand out from the card.
 const fieldClass =

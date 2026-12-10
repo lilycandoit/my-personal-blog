@@ -29,7 +29,7 @@ export default function CopyEmailButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-light dark:border-border-dark bg-transparent text-gray-800 dark:text-gray-100 hover:border-primary hover:text-primary transition-colors"
+      className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border-light dark:border-border-dark bg-transparent text-gray-800 dark:text-ink-soft hover:border-primary hover:text-primary transition-colors"
       aria-live="polite"
     >
       {copied ? <Check size={16} /> : <Copy size={16} />}
